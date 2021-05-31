@@ -1,6 +1,6 @@
 Settings is a utility class to retrieve config information from YAML files. A settings object can be created using the static method `Settings.load(String)` where the parameter is a path to a YAML file.
 
-All config files are found in the `settings` folder. Most modules share `settings.yml`, considered to be the main config file. Each module contains a `settings` field which points to its respective section in `settings.yml`. However, modules with more complex configuration needs (e.g. FAQListener, IPListener, Permissions) often use their own config files.
+All config files are found in the `settings` folder. Most modules share `settings.yml`, considered to be the main config file. However, modules with more complex configuration needs (e.g. FAQListener, IPListener, [Permissions](Permissions)) often use their own config files.
 
 ## Methods: general management
 ### load(String)
