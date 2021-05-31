@@ -20,7 +20,7 @@ Any changes made are not applied until `save()` is called.
 Sorts key-value mapping of this Settings object alphabetically. This makes the assumption that all keys are comparable (e.g. all Strings or all Integers). An exception may be thrown otherwise.
 
 ## Methods: getting values by key
-For the following methods, the first parameter is the key, and the second parameter (if available) is the default value to use if the entry does not exist or the value is of the wrong type.
+For the following methods, the first parameter is the key, and the second parameter (if available) is the default value to use if the entry does not exist or the value is of the wrong type. If the default value is used, it will replace the existing value on file if changes are saved.
 
 ### getString(Object, String)
 Expects a non-null object, returns a string representation if the value is not a string. Defaults to using the second parameter if entry does not exist or the value is null.
