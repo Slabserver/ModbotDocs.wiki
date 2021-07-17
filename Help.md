@@ -51,7 +51,7 @@ As of now, the Help module only has one command: `!help`. If run without argumen
 ```
 
 ## CommandListener
-Running a command with "help" (**case-sensitive**) as its only argument will also provide help information for that command; the command will not run normally. Currently, this requires the command's respective [CommandListener](CommandListener) module to be enabled.
+Running a command with "help" (**case-sensitive**) as its only argument will also provide help information for that command; the command will not run normally. Currently, this requires the command's respective [CommandListener](CommandListener) module to be enabled. Note that this can cause confusion for commands that take module names as an argument, such as `$enable`, `$disable`, and `!reload`.
 ```
 !modules help => Provides information on the !modules command.
 !help help    => Provides information on the !help command.
