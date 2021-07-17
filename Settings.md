@@ -7,7 +7,7 @@ All config files are found in the `settings` folder. Most modules share `setting
 This is a static method to load any YAML file as a Settings object. This object is considered the "root" object, and is responsible for saving any changes made and for updating all of its children when reloaded from file.
 
 ### get(String)
-Finds an existing child Settings object by this name, or creates a new one, and returns it. Each module has a Settings object obtained by `this.settings = Settings.settings.get(this.name);`, where `Settings.settings` is a static field obtained by `Settings.load("settings/settings.yml")`. All child objects are doubly linked to their parents and singly linked to the root object they came from, which means its contents can be reloaded and its changes saved to file by any of its relatives.
+Finds an existing child Settings object by this name, or creates a new one, and returns it. Each module has a Settings object obtained by `this.settings = Modbot.settings.get(this.name);`, where `Modbot.settings` is a static field obtained by `Settings.load("settings/settings.yml")`. All child objects are doubly linked to their parents and singly linked to the root object they came from, which means its contents can be reloaded and its changes saved to file by any of its relatives.
 
 ### reload()
 Reloads this Settings object and all of its relatives. This is always handled by the root object, and any children objects are updated recursively.
