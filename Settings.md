@@ -14,7 +14,7 @@ Reloads this Settings object and all of its relatives. This is always handled by
 
 ### save()
 Saves any changes made to this Settings object or any of its relatives. This is always handled by the root object.
-Any changes made are not applied until `save()` is called.
+Any changes made are not saved until `save()` is called.
 
 ### sort()
 Sorts key-value mapping of this Settings object alphabetically. This makes the assumption that all keys are comparable (e.g. all Strings or all Integers). An exception may be thrown otherwise.
