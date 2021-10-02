@@ -18,7 +18,7 @@ This method runs when an enabled module is disabled. This can be overridden to c
 This method runs when a module is enabled for the first time. Like `onEnable`, it will only run when JDA is ready. This always runs after `onEnable` but before `reload`.
 
 ### reload
-This method is run when a disabled module is enabled, or after the `!reload` command is run. This runs after `onEnable` and `onLoad`, if applicable.
+This method is run when a disabled module is enabled, or after the `/reload` command is run. This runs after `onEnable` and `onLoad`, if applicable.
 
 ### save
 Currently, this method is never called externally. However, modules frequently override this method with code to save their data to file.
