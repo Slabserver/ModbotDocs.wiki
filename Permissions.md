@@ -1,4 +1,4 @@
-Modbot has a permissions system that determines who can run which commands. Permissions are managed by the Permissions module and can be reloaded by running the command `!reload permissions`. Permissions are configurable through the file at `settings/permissions.yml`.
+Modbot has a permissions system that determines who can run which commands. Permissions are managed by the Permissions module and can be reloaded by running the command `/reload permissions`. Permissions are configurable through the file at `settings/permissions.yml`.
 
 ## Config example
 ```yaml
@@ -11,8 +11,8 @@ Groups:
     - 167087172371873793   #User2
     - 133520886455074816   #User3
     permissions:    #Permissions to grant or remove from this group.
-    - +!reload      #Grants permission to use the !reload command, an Admin command.
-    - -Reminder     #Revokes permission to use any commands provided by the Reminder module (currently !remind and !reminders).
+    - +reload       #Grants permission to use the /reload command, an Admin command.
+    - -Reminder     #Revokes permission to use any commands provided by the Reminder module (currently /remind and /reminders).
 
   'Admin group':
     admin: true
@@ -24,8 +24,8 @@ Groups:
     members:
     - 167087172371873793   #User2
     permissions:
-    - +Reminder     #Grants permission to use any commands provided by the Reminder module (currently !remind and !reminders).
-    - -!reminders   #Revokes permission to use the !reminders command, a Generic command.
+    - +Reminder     #Grants permission to use any commands provided by the Reminder module (currently /remind and /reminders).
+    - -reminders    #Revokes permission to use the /reminders command, a Generic command.
 ```
 
 ## Interpretation
@@ -52,13 +52,13 @@ Each permission modifier consists of a `+` or `-` character followed by the name
    - User2 is in the group titled "Owner group" which grants them the Owner title.
    - User3 is not part of any group that can grant them a title.
 2. Applying permission modifiers
-   - "Group 1" grants User2 and User3 `!reload` permissions. User1 is unaffected as they already have `!reload` permissions granted by their Admin title.
+   - "Group 1" grants User2 and User3 `/reload` permissions. User1 is unaffected as they already have `/reload` permissions granted by their Admin title.
    - "Group 1" also revokes permissions for all `Reminder` commands from all 3 users.
    - "Admin group" does not contain any permission modifiers, so no changes are made.
-   - "Owner group" regrants permissions for all `Reminder` commands to User2. However, it later revokes permissions for the `!reminders` command, which is one of `Reminder`'s commands.
+   - "Owner group" regrants permissions for all `Reminder` commands to User2. However, it later revokes permissions for the `/reminders` command, which is one of `Reminder`'s commands.
 
 Therefore the final permissions are:
 - User1 is an Admin, and may run all Generic and Admin commands, except for any commands provided by the `Reminder` module. They may not run any Owner commands.
-- User2 is an Owner, and may run all Generic and Owner commands except for the `!reminders` command. They may also run one Admin command, `!reload`, but not any other Admin commands.
-- User3 is neither an Admin nor an Owner, and may run all Generic commands, except for any commands provided by the `Reminder` module. They may also run one Admin command, `!reload`, but not any other Admin commands, nor any Owner commands.
+- User2 is an Owner, and may run all Generic and Owner commands except for the `/reminders` command. They may also run one Admin command, `/reload`, but not any other Admin commands.
+- User3 is neither an Admin nor an Owner, and may run all Generic commands, except for any commands provided by the `Reminder` module. They may also run one Admin command, `/reload`, but not any other Admin commands, nor any Owner commands.
 - All other users may run all Generic commands, but not any Admin or Owner commands.
