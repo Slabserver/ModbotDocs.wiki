@@ -39,8 +39,8 @@ Once admins and owners are determined, permissions can be further manipulated.
 
 By default:
 - All users may run Generic commands.
-- Admins may additionally run Admin commands.
 - Owners may additionally run Owner commands. Owners will also be notified of unhandled exceptions encountered by ExtendedListeners and when the bot starts up or shuts down, if enabled. **Owners that are not also Admins are *not* granted permission to run Admin commands.**
+- Admins may run all commands, including Owner commands.
 
 From here, each group is evaluated in the order they appear in the file. If a member is in multiple groups, groups that appear later in the file may override changes made by previous groups. Similarly, within each group, permissions are added to/removed from its members in the order they appear. Permission modifiers later in the list may override changes made by previous ones.
 
@@ -58,7 +58,7 @@ Each permission modifier consists of a `+` or `-` character followed by the name
    - "Owner group" regrants permissions for all `Reminder` commands to User2. However, it later revokes permissions for the `/reminders` command, which is one of `Reminder`'s commands.
 
 Therefore the final permissions are:
-- User1 is an Admin, and may run all Generic and Admin commands, except for any commands provided by the `Reminder` module. They may not run any Owner commands.
+- User1 is an Admin, and may run all commands, except for any commands provided by the `Reminder` module.
 - User2 is an Owner, and may run all Generic and Owner commands except for the `/reminders` command. They may also run one Admin command, `/reload`, but not any other Admin commands.
 - User3 is neither an Admin nor an Owner, and may run all Generic commands, except for any commands provided by the `Reminder` module. They may also run one Admin command, `/reload`, but not any other Admin commands, nor any Owner commands.
 - All other users may run all Generic commands, but not any Admin or Owner commands.
