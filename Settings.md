@@ -7,7 +7,7 @@ All config files are found in the `settings` folder. Most modules share `setting
 This is a static method to load any YAML file as a Settings object. This object is considered the "root" object, and is responsible for saving any changes made and for updating all of its children when reloaded from file.
 
 ### get(String)
-Finds an existing child Settings object by this name, or creates a new one, and returns it. Each module has a Settings object obtained by `this.settings = Modbot.settings.get(this.name);`, where `Modbot.settings` is a static field obtained by `Settings.load("settings/settings.yml")`. All child objects are doubly linked to their parents and singly linked to the root object they came from, which means its contents can be reloaded and its changes saved to file by any of its relatives.
+Finds an existing child Settings object by this name, or creates a new one, and returns it. Each module has a Settings object obtained by `this.settings = Modbot.SETTINGS.get(this.name);`. All child objects are doubly linked to their parents and singly linked to the root object they came from, which means its contents can be reloaded and its changes saved to file by any of its relatives.
 
 ### reload()
 Reloads this Settings object and all of its relatives. This is always handled by the root object, and any children objects are updated recursively.
@@ -25,6 +25,9 @@ For the following methods, the first parameter is the key, and the second parame
 ### getString(Object, String)
 Expects a non-null object, returns a string representation if the value is not a string. Defaults to using the second parameter if entry does not exist or the value is null.
 
+### getLong(Object, long)
+Expects a 64-bit long integer or a String that can be parsed as an unsigned long. Defaults to using the second parameter if the entry cannot be converted to a long.
+
 ### getInt(Object, int)
 Expects a 32-bit integer. Defaults to using the second parameter if entry does not exist or value is not an integer.
 
@@ -40,11 +43,17 @@ Expects a String that can be parsed as a LocalTime (i.e. either hh:mm or hh:mm:s
 ### getPercentage(Object, double)
 Expects a double or a String that can be parsed as a double with an optional percentage sign (e.g. `"100.0%"`). Defaults to using the second parameter if entry does not exist or value cannot be parsed as a double.
 
-### getStrings(Object, String...)
-Expects a list, returns an ArrayList of Strings. Any non-null, non-string elements are converted to a string representation. Defaults to a list of all secondary parameters if entry does not exist or value is not a list.
+### getStrings(Object)
+Expects a list, returns an ArrayList of Strings. Any null elements are skipped, and any non-string elements are converted to a string representation. Defaults to an empty list if entry does not exist or value is not a list.
 
 ### getStringSet(Object, String...)
-Expects a list, returns a HashSet of Strings. Any non-null, non-string elements are converted to a string representation. Defaults to a set of all secondary parameters if entry does not exist or value is not a list.
+Same as getStrings(Object), but returns a HashSet of Strings.
 
-### getMap(Object)
-Expects a sequence of key:value pairs, returns a Map of Object keys and Object values. Defaults to an empty Map.
+### getStringMap(Object)
+Expects a sequence of key:value pairs, returns a Map of String keys and String values. Any entries with a null key or value are ignored. Defaults to an empty Map.
+
+### getChannels(Object)
+Same as getStrings(Object), but returns a set of long IDs of channels matching the names or IDs provided in the list.
+
+### getRoles(Object)
+Same as getStrings(Object), but returns a set of long IDs of roles matching the names or IDs provided in the list.
